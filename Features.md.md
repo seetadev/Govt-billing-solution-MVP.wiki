@@ -66,7 +66,7 @@ Login and Logout is handled by a toggle button (*menu.ts*).
 	|--------(False)-> Logout -- cloud-service.ts --> logout()
 
 
-Refer to [ionic-2-server](https://bitbucket.org/aspiringappsteam/ionic-2-server) repository for the back-end implementation.
+Refer to Rohan Sen on integrating this workflow with C4GT backend.
 
 
 ### Add and Remove Logo ###
@@ -83,7 +83,7 @@ It is mandatory to add the [Camera](http://ionicframework.com/docs/v2/native/cam
 														addLogo() <-- AppGeneral.js -- addLogoToApp() <-- menu.ts
 
 
-Note: [app-data.ts](https://bitbucket.org/aspiringappsteam/ionic-2.0.0-release/) exports the **LOGO** variable which maps the coordinates to their sheetnames. Logo url is added in these coordinates using the `<img>` tag
+Note: app-data.ts exports the **LOGO** variable which maps the coordinates to their sheetnames. Logo url is added in these coordinates using the `<img>` tag
 ```
 
 export let LOGO = {
@@ -115,7 +115,7 @@ The existing save structure is modified to add an additional field *password* in
 		this.password = password;
 	}
 ```
-#### [menu.ts](https://bitbucket.org/aspiringappsteam/ionic-2.0.0-release/src/136b5d784dc6dd7c7e326f64223be74ccbe6d72a/src/pages/menu/menu.ts?at=master&fileviewer=file-view-default) ####
+#### menu.ts ####
 
 Click on Save as Password protected to save file.
 
@@ -129,7 +129,7 @@ let password = data.password;
 this.localService.saveFile(new File(created, new Date().toString(), content, name, password));
 ```
 
-#### [local-service.ts](https://bitbucket.org/aspiringappsteam/ionic-2.0.0-release/src/136b5d784dc6dd7c7e326f64223be74ccbe6d72a/src/providers/local-service.ts?at=master&fileviewer=file-view-default) ####
+#### local-service.ts ####
 The function `getAllFiles()` returns the files along with their data in an array. Just add the password field as well.
 ```javascript
 	if(!value.password){
@@ -140,14 +140,14 @@ The function `getAllFiles()` returns the files along with their data in an array
 	}
 ```
 
-#### [list.html](https://bitbucket.org/aspiringappsteam/ionic-2.0.0-release/src/136b5d784dc6dd7c7e326f64223be74ccbe6d72a/src/pages/list/list.html?at=master&fileviewer=file-view-default) ####
+#### list.html ####
 If the file is password protected, then it is preceded by an icon.
 ```
 <ion-icon *ngIf="deviceFile.password" name="lock" item-left></ion-icon>
 <ion-icon *ngIf="!deviceFile.password" name="ios-unlock-outline" item-left color="primary"></ion-icon>
 ```
 
-#### [list.ts](https://bitbucket.org/aspiringappsteam/ionic-2.0.0-release/src/136b5d784dc6dd7c7e326f64223be74ccbe6d72a/src/pages/list/list.ts?at=master&fileviewer=file-view-default) ####
+#### list.ts ####
 ##### editFile() #####
 
 The file which is password protected will only be made editable when the password entered is correct
